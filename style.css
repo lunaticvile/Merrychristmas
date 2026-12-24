@@ -1,0 +1,220 @@
+{
+
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: #030303;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            ellipse at 50% 38%,
+            #171019 0%,
+            #090709 45%,
+            #030303 100%
+        );
+    color: #fff;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: #fff4f8;
+    font-size: 10px;
+    text-shadow:
+        0 0 5px white,
+        0 0 12px #f7a6d1;
+    animation: twinkle 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .15;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+.page {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 680px);
+    margin: auto;
+    padding: 45px 16px 35px;
+}
+
+.eyebrow {
+    margin: 10px 0 5px;
+    color: #d6a9bd;
+    font: 11px monospace;
+    letter-spacing: 6px;
+}
+
+.bouquet-section {
+    width: 100%;
+    margin: auto;
+}
+
+#bouquet {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.signature {
+    margin: 0;
+    color: #f8ccdf;
+    font-size: 25px;
+    font-weight: normal;
+    letter-spacing: 13px;
+    text-shadow:
+        0 0 8px #e889b6,
+        0 0 22px #b94480;
+}
+
+.letter {
+    max-width: 490px;
+    margin: 38px auto 30px;
+    color: #e8dce2;
+    font-size: 16px;
+    line-height: 1.9;
+    text-shadow: 0 0 8px #c58ba5;
+}
+
+.greeting {
+    color: #ffd0e3;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+.closing {
+    color: #ffc0da;
+    margin-top: 25px;
+}
+
+.music-section {
+    margin-top: 30px;
+}
+
+#musicButton {
+    padding: 14px 28px;
+    background: transparent;
+    color: #ffd0e3;
+    border: 1px solid #d78cac;
+    box-shadow: 0 0 15px #a13c68;
+    font: 12px monospace;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+#musicButton:hover {
+    background: #321322;
+    box-shadow: 0 0 25px #e65b9d;
+}
+
+.music-note {
+    color: #927987;
+    font: 11px monospace;
+    letter-spacing: 2px;
+}
+
+footer {
+    margin-top: 40px;
+    color: #796a72;
+    font: 10px monospace;
+    letter-spacing: 4px;
+}
+
+/* SVG flower animation */
+
+.flower {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bloom .9s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes bloom {
+    0% {
+        opacity: 0;
+        transform: scale(.05);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.leaf-group {
+    opacity: 0;
+    animation: leafAppear 1.2s ease forwards;
+}
+
+@keyframes leafAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.glyph-text {
+    font-family: monospace;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+@media (max-width: 450px) {
+    .page {
+        padding: 35px 8px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+    }
+
+    .letter {
+        font-size: 14px;
+    }
+
+    .signature {
+        font-size: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
